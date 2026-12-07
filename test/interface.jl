@@ -45,14 +45,23 @@ calckernel(::ConstantKernel, t) = one(t)
         tpoints = JLArray([1.0, 2.0, 3.0, 4.0, 5.0])
         data = JLArray([1.0 2.0 3.0 4.0 5.0])
 
-        @test_throws ArgumentError collocate_data(data, tpoints)
+        rejection = ArgumentError(
+            "collocate_data requires arrays that support fast scalar indexing. " *
+                "GPU arrays are not supported. Please use CPU arrays instead."
+        )
+
+        @test_throws rejection collocate_data(data, tpoints)
 
         # Also test that only GPU tpoints triggers error
         tpoints_cpu = collect(1.0:5.0)
-        @test_throws ArgumentError collocate_data(data, tpoints_cpu)
+        @test_throws rejection collocate_data(data, tpoints_cpu)
 
         # And only GPU data triggers error
         data_cpu = reshape(collect(1.0:5.0), 1, :)
-        @test_throws ArgumentError collocate_data(data_cpu, tpoints)
+        @test_throws rejection collocate_data(data_cpu, tpoints)
+
+        @test_throws rejection collocate_data(vec(data), tpoints)
+        @test_throws rejection collocate_data(vec(data), tpoints_cpu)
+        @test_throws rejection collocate_data(vec(data_cpu), tpoints)
     end
 end

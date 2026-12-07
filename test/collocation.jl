@@ -1,17 +1,14 @@
 using DataCollocations
-using OrdinaryDiffEq
 using Test
 include(joinpath(@__DIR__, "shared", "kernels_setup.jl"))
 
 @testset "Collocation of data" begin
-    f(u, p, t) = p .* u
     rc = 2
     ps = repeat([-0.001], rc)
     tspan = (0.0, 10.0)  # Reduced time span
     u0 = 3.4 .+ ones(rc)
     t = collect(range(minimum(tspan); stop = maximum(tspan), length = 100))  # Reduced data points
-    prob = ODEProblem(f, u0, tspan, ps)
-    data = Array(solve(prob, Tsit5(); saveat = t, abstol = 1.0e-12, reltol = 1.0e-12))
+    data = u0 .* exp.(ps .* t')  # exact solution of u' = ps .* u
     @testset "$kernel" for kernel in [
             bounded_support_kernels..., unbounded_support_kernels...,
         ]

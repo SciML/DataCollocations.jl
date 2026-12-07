@@ -42,4 +42,4 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
 docs = ["Documenter", "DataInterpolations", "OrdinaryDiffEq", "Plots"]
-test = ["DataInterpolations", "JET", "JLArrays", "OrdinaryDiffEq", "SafeTestsets", "SciMLTesting", "Test"]
+test = ["DataInterpolations", "JET", "JLArrays", "SafeTestsets", "SciMLTesting", "Test"]
