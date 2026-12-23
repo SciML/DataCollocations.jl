@@ -1,7 +1,7 @@
 # DataCollocations.jl
 
 [![CI](https://github.com/SciML/DataCollocations.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/SciML/DataCollocations.jl/actions/workflows/CI.yml)
-[![Documentation](https://github.com/SciML/DataCollocations.jl/actions/workflows/documentation.yml/badge.svg)](https://sciml.github.io/DataCollocations.jl/)
+[![Documentation](https://github.com/SciML/DataCollocations.jl/actions/workflows/documentation.yml/badge.svg)](https://github.com/SciML/DataCollocations.jl/actions/workflows/Documentation.yml)
 
 DataCollocations.jl provides non-parametric data collocation functionality for smoothing timeseries data and estimating derivatives.
 
